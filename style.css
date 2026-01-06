@@ -1,0 +1,401 @@
+/* === Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* === Body with Animated Blue + Aqua + Cyan Gradient === */
+/* Animated Dark-to-Light Gradient Background */
+@keyframes animate {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+    border-radius: 0;
+  }
+  100% {
+    transform: translateY(-1000px) rotate(720deg);
+    opacity: 0;
+    border-radius: 50%;
+  }
+}
+
+.background {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 0;
+
+  /* dark → blue gradient behind floating shapes */
+  background: linear-gradient(180deg, #000000 0%, #001f3f 50%, #007f99 100%);
+  overflow: hidden;
+  z-index: -1; /* keep behind all content */
+}
+
+.background li {
+  position: absolute;
+  display: block;
+  list-style: none;
+  width: 20px;
+  height: 20px;
+
+  /* floating shapes color */
+  background: rgba(0, 255, 255, 0.15); /* aqua-ish */
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+  animation: animate 32s linear infinite;
+}
+
+/* adjust each shape individually */
+.background li:nth-child(0) {
+  left: 73%;
+  width: 260px;
+  height: 260px;
+  bottom: -260px;
+  animation-delay: 1s;
+}
+.background li:nth-child(1) {
+  left: 4%;
+  width: 341px;
+  height: 341px;
+  bottom: -341px;
+  animation-delay: 1s;
+}
+.background li:nth-child(2) {
+  left: 9%;
+  width: 461px;
+  height: 461px;
+  bottom: -461px;
+  animation-delay: 1s;
+}
+.background li:nth-child(3) {
+  left: 11%;
+  width: 330px;
+  height: 330px;
+  bottom: -330px;
+  animation-delay: 10s;
+}
+.background li:nth-child(4) {
+  left: 23%;
+  width: 348px;
+  height: 348px;
+  bottom: -348px;
+  animation-delay: 7s;
+}
+.background li:nth-child(5) {
+  left: 24%;
+  width: 425px;
+  height: 425px;
+  bottom: -425px;
+  animation-delay: 7s;
+}
+body {
+  font-family: 'Arial', sans-serif;
+  color: gold;
+  background-color: #000; /* Fallback for very old browsers */
+  line-height: 1.6;
+}
+
+
+/* === Header === */
+/* Header Transparent */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0); /* fully transparent */
+  backdrop-filter: blur(10px);              /* optional glass blur effect */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Logo */
+.logo {
+  font-family: 'UnifrakturCook', cursive;
+  font-size: 2rem;
+  color: gold; /* stands out on the animated background */
+}
+
+/* nav links */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+}
+
+nav ul li a {
+  color: gold;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  border: 1px solid gold;
+}
+
+nav ul li a:hover {
+  color: black;
+  background-color: gold;
+}
+
+/* Resume Button */
+.resume-btn {
+  margin-left: 20px;
+  background-color: gold;
+  color: black;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: 1px solid gold;
+  transition: all 0.3s ease;
+}
+
+.resume-btn:hover {
+  background-color: white;
+  color: black;
+  box-shadow: 0 0 12px gold;
+}
+
+
+/* === Hero Section === */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-family: 'UnifrakturCook', cursive;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+/* === About Section === */
+.about {
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-card {
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 1px solid gold;
+  border-radius: 20px;
+  max-width: 800px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px gold;
+}
+
+.about-card h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.about-card p {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  text-align: justify;
+}
+
+/* === Projects Section === */
+.projects {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 1px solid gold;
+  border-radius: 15px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px gold;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: gold;
+  text-decoration: none;
+  border: 1px solid gold;
+  padding: 5px 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.card a:hover {
+  background-color: gold;
+  color: black;
+}
+
+/* === Skills Section === */
+.skills {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.skills h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+/* Grid for two cards */
+.skills-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.skills-card {
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 1px solid gold;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px gold;
+}
+
+.skills-card h3 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.skills-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skills-card ul li {
+  margin: 8px 0;
+  font-size: 1.1rem;
+  color: gold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-card ul li:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px gold;
+}
+
+/* === Contact Section === */
+.contact {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact-card {
+  background-color: rgba(0, 0, 0, 0.8);
+  border: 1px solid gold;
+  border-radius: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px gold;
+}
+
+.contact-card h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.contact-card form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: auto;
+}
+
+.contact-card input,
+.contact-card textarea {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid gold;
+  border-radius: 10px;
+  background-color: #111;
+  color: gold;
+}
+
+.contact-card button {
+  padding: 10px;
+  background-color: gold;
+  border: none;
+  border-radius: 10px;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-card button:hover {
+  background-color: white;
+  color: black;
+}
+
+/* === Footer === */
+footer {
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid gold;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.social-links a {
+  color: gold;
+  margin: 0 10px;
+  text-decoration: none;
+  border: 1px solid gold;
+  padding: 5px 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  background-color: gold;
+  color: black;
+}
+footer p {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
